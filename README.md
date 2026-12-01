@@ -2,13 +2,13 @@
 
 **Online Diffusion-DPO for efficient property-guided crystal generation with limited feedback.**
 
-OPAL is a preference-based framework for aligning pretrained crystal diffusion models with target material properties. Using [MatterGen](https://github.com/microsoft/mattergen) as the pretrained generator, MatPRM applies online Direct Preference Optimization (DPO) to guide crystal generation through pairwise comparisons rather than requiring continuous property rewards during generator fine-tuning.
+OPAL is a preference-based framework for aligning pretrained crystal diffusion models with target material properties. Using [MatterGen](https://github.com/microsoft/mattergen) as the pretrained generator, OPAL applies online Direct Preference Optimization (DPO) to guide crystal generation through pairwise comparisons rather than requiring continuous property rewards during generator fine-tuning.
 
 > **Release status:** The repository is being prepared for public release. Source code, training configurations, and usage instructions will be added as the implementation is finalized.
 
 ## Overview
 
-Property-guided crystal generation often relies on labeled structures or repeated property evaluations. For materials with computationally expensive functional properties, acquiring sufficient high-fidelity feedback can be challenging. MatPRM addresses this problem by learning from relative preferences between candidate crystals.
+Property-guided crystal generation often relies on labeled structures or repeated property evaluations. For materials with computationally expensive functional properties, acquiring sufficient high-fidelity feedback can be challenging. OPAL addresses this problem by learning from relative preferences between candidate crystals.
 
 The framework iteratively generates candidate structures, constructs preference pairs, and updates the diffusion model relative to a frozen pretrained reference. A learned preference model can provide efficient feedback for properties that are expensive to evaluate directly.
 
@@ -56,7 +56,7 @@ Subsampling 50 of the 1,000 diffusion timesteps for preference-loss computation 
 
 ### Ionic Conductivity Guided Crystal Generation
 
-MatPRM supports ionic conductivity guided generation of lithium-containing solid electrolytes using a learned preference model. Structural representations extracted from a pretrained MatterSim encoder are combined with LightGBM ranking to provide relative preference feedback during online fine-tuning.
+OPAL supports ionic conductivity guided generation of lithium-containing solid electrolytes using a learned preference model. Structural representations extracted from a pretrained MatterSim encoder are combined with LightGBM ranking to provide relative preference feedback during online fine-tuning.
 
 The framework supports structure screening and independent molecular dynamics validation of selected candidates.
 
