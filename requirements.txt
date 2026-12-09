@@ -1,0 +1,38 @@
+setuptools<=80.10.2
+
+# PyTorch with CUDA 11.8
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.2.1+cu118
+torchvision==0.17.1+cu118
+torchaudio==2.2.1+cu118
+
+# PyTorch Geometric and compiled extensions (wheels must match the torch build)
+--find-links https://data.pyg.org/whl/torch-2.2.1+cu118.html
+torch_geometric>=2.5
+torch_scatter
+
+# Deep Graph Library (required by the ALIGNN formation-energy predictor)
+--find-links https://data.dgl.ai/wheels/torch-2.2/cu118/repo.html
+dgl
+
+# Experiment / config plumbing
+hydra-core
+omegaconf
+wandb
+pandas
+tqdm
+requests
+huggingface_hub
+
+# Materials stack
+ase<=3.25.0
+SMACT<=3.1.0
+alignn==2024.12.12
+pymatgen==2024.10.29
+atomate2==0.0.18
+mattersim==1.1.2
+
+# MatterGen itself is installed from source (see README):
+#   git clone https://github.com/microsoft/mattergen.git
+#   git checkout 5bb2b397a36de85a8dc9583b7d1d6353989de72c
+#   pip install -e mattergen

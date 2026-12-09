@@ -1,0 +1,72 @@
+_target_: pipeline.dpo_formation_energy.DPOFormationEnergy
+
+rl_epoch: ${rl_epoch}
+start_loop: 30             # resume from the loop-0029 checkpoint by default
+device: ${device}
+save_dir: ./
+save_freq: 10
+
+sample_cfg:
+  batch_size: 64
+  num_batches: 1
+  max_num: null
+  filter:
+    _target_: pipeline.filters.opt_filter.OptFilter
+    metrics:
+      - validity
+      - novel
+      - unique
+      - stable
+    device: ${device}
+    silent: true
+    reference_path: ${reference_path}
+    potential_load_path: ${potential_load_path}
+    relax_timeout: 240          # seconds per relaxation batch; BatchRelaxer has no step cap
+    relax_fmax: 0.1             # looser than the 0.05 default: filtering only needs a rough minimum
+
+preference_beta: 0.75
+prior_penalty_coef: 0.0            # output-space anchor disabled (monitor only)
+rank_property: formation_energy
+target_formation_energy: -2.2      # was -3.5: extreme tail pushed the model into dense-hull chemistry
+param_kl:                          # timestep-free parameter-space KL, adaptive per epoch
+  enabled: true
+  target: 50.0
+  init_coef: 1.0e-03
+  adapt_rate: 0.5              # per-epoch KL controller gain
+  min_coef: 1.0e-06
+  max_coef: 1.0
+  floor_ratio: 0.3             # loosening stops at 30% of init_coef (no ratchet)
+  collapse_yield: 0.15         # only a real collapse (<15% of 64) triggers the guardrail
+  collapse_patience: 2         # two consecutive bad loops -> skip update + boost coef
+  collapse_boost: 3.0
+pair_max_count: null
+pair_tie_tolerance: 0.0
+min_preference_samples: 2
+preference_batch_size: null
+max_sampling_rounds: 1
+
+# Fixed-pool DPO evaluation: see data/eval/README.md for the expected formats.
+eval_cfg:
+  enabled: true
+  structures: data/eval/generated_crystals.extxyz
+  pair_manifest: data/eval/pair_manifest.csv
+  expected_pair_count: 256
+  batch_pairs: 64
+  total_timesteps: 1000
+  timestep_count: 50
+  timestep_seed: 2026090703
+  noise_seed_count: 2
+  noise_seed_base: 2026090704
+  bootstrap_seed: 2026090705
+  bootstrap_resamples: 2000
+  every_n_loops: 1
+  output_subdir: eval_metrics
+
+finetune_cfg:
+  batch_size: 32
+  epochs: 6                     # margin saturates by ~epoch 6; extra epochs only add drift
+  accum_steps: 10
+  timesteps: 1000
+  num_sampled_timesteps: 200
+  lr: 1.0e-05
+  max_grad_norm: 1.0

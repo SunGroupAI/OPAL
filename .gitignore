@@ -1,0 +1,43 @@
+# experiment outputs
+exp_res/
+dpo_form/
+runs/
+wandb/
+samples/
+models/loop_*/
+models/final/
+eval_metrics/
+param_kl_state.json
+hparams.yaml
+*.log
+*.out
+
+# data / checkpoints (never commit large binaries)
+*.pth
+*.ckpt
+*.tar
+*.zip
+rewards/calculators/alignn/*.zip
+*.h5
+*.traj
+data/eval/*
+!data/eval/README.md
+
+# python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# tooling
+.ipynb_checkpoints/
+*.swp
+.idea/
+.vscode/
+.DS_Store

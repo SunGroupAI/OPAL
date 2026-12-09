@@ -1,0 +1,18 @@
+_target_: models.suite.MatterGenSuite
+
+model_name: mattergen_base
+# null -> download mattergen_base from the HuggingFace Hub
+model_path: null
+# frozen DPO reference policy; null -> same checkpoint as model_path
+# (point this to the untouched pretrained model when resuming a DPO run)
+prior_model_path: null
+device: ${device}
+
+sample_cfg:
+  batch_size: ${calc:'${eval_size} * 4'}
+  num_batches: 1
+
+finetune_cfg:
+  batch_size: ${eval_size}
+  timesteps: 1000
+  lr: 1.0e-05

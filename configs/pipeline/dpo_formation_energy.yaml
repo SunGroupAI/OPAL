@@ -1,0 +1,50 @@
+_target_: pipeline.dpo_formation_energy.DPOFormationEnergy
+
+rl_epoch: ${rl_epoch}
+start_loop: 0
+device: ${device}
+
+save_dir: ./
+save_freq: 20
+
+# Generate and filter one chunk at a time. The pipeline accumulates up to
+# preference_batch_size successful samples within the current RL loop, never
+# across RL loops.
+sample_cfg:
+  batch_size: 64
+  num_batches: 1
+  max_num: 32
+  filter:
+    _target_: pipeline.filters.opt_filter.OptFilter
+    metrics:
+      - validity
+      - novel
+      - unique
+      - stable
+    device: ${device}
+    silent: true
+    reference_path: ${reference_path}
+    potential_load_path: ${potential_load_path}
+
+# DPO / rank-pair construction
+preference_beta: 0.50
+prior_penalty_coef: 0.05      # output-space anchor, 0 -> monitor only
+rank_property: formation_energy
+target_formation_energy: -3.5
+pair_max_count: 16
+pair_tie_tolerance: 0.0
+min_preference_samples: 4
+preference_batch_size: 32
+max_sampling_rounds: 4
+
+# Rank advantages are batch-local: no cross-loop replay buffer and no
+# diversity penalty are used by this pipeline.
+
+finetune_cfg:
+  batch_size: 32
+  epochs: 15
+  accum_steps: 10
+  timesteps: 1000
+  num_sampled_timesteps: 200
+  lr: 1.0e-05
+  max_grad_norm: 1.0

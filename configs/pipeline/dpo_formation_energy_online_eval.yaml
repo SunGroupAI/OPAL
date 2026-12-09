@@ -1,0 +1,59 @@
+_target_: pipeline.dpo_formation_energy.DPOFormationEnergy
+
+rl_epoch: ${rl_epoch}
+start_loop: 0
+device: ${device}
+save_dir: ./
+save_freq: 10
+
+sample_cfg:
+  batch_size: 64
+  num_batches: 1
+  max_num: null          # score every structure that survives the filters
+  filter:
+    _target_: pipeline.filters.opt_filter.OptFilter
+    metrics:
+      - validity
+      - novel
+      - unique
+      - stable
+    device: ${device}
+    silent: true
+    reference_path: ${reference_path}
+    potential_load_path: ${potential_load_path}
+
+preference_beta: 0.75
+prior_penalty_coef: 0.02
+rank_property: formation_energy
+target_formation_energy: -3.5
+pair_max_count: null     # pair every structure of the loop
+pair_tie_tolerance: 0.0
+min_preference_samples: 2
+preference_batch_size: null
+max_sampling_rounds: 1
+
+# Fixed-pool DPO evaluation: see data/eval/README.md for the expected formats.
+eval_cfg:
+  enabled: true
+  structures: data/eval/generated_crystals.extxyz
+  pair_manifest: data/eval/pair_manifest.csv
+  expected_pair_count: 256
+  batch_pairs: 64
+  total_timesteps: 1000
+  timestep_count: 50
+  timestep_seed: 2026090703
+  noise_seed_count: 2
+  noise_seed_base: 2026090704
+  bootstrap_seed: 2026090705
+  bootstrap_resamples: 2000
+  every_n_loops: 1
+  output_subdir: eval_metrics
+
+finetune_cfg:
+  batch_size: 32
+  epochs: 15
+  accum_steps: 10
+  timesteps: 1000
+  num_sampled_timesteps: 200
+  lr: 1.0e-05
+  max_grad_norm: 1.0

@@ -1,0 +1,47 @@
+# global setting
+expname: dpo_formation_energy
+results_dir: exp_res
+device: cuda
+
+# local data paths (null -> fall back to the HuggingFace download used by the filter)
+# reference_MP2020correction.gz, consumed by the stability filter
+reference_path: null
+# MatterSim MLIP checkpoint (.pth), consumed by the relaxation filter
+potential_load_path: MatterSim-v1.0.0-5M.pth
+
+# RL
+rl_epoch: 120
+
+# sampling (shared defaults, pipelines may override this block)
+sample_cfg:
+  num_batches: 1
+  max_num: 32
+  filter:
+    _target_: pipeline.filters.opt_filter.OptFilter
+    metrics:
+      - validity
+      - novel
+      - unique
+      - stable
+    device: ${device}
+    silent: True
+    reference_path: ${reference_path}
+    potential_load_path: ${potential_load_path}
+  # composition constraint filter (override per experiment)
+  # comp_filter:
+  #   required_elements: ["Li"]
+  #   excluded_elements: ["Sb"]
+
+# rewards and finetune
+# maximum number of samples to score per RL loop
+eval_size: 16
+
+hydra:
+  run:
+    dir: ${results_dir}/${expname}
+
+defaults:
+  - pipeline: dpo_formation_energy
+  - model: mattergen
+  - reward: formation_energy
+  - logger: csv

@@ -1,0 +1,56 @@
+OPAL — Formation-Energy Diffusion-DPO
+Copyright (c) 2025 Junwu Chen, LIAC, EPFL (scaffolding, see LICENSE)
+Additional contributions: Copyright (c) 2026 SunGroupAI
+
+This product includes software developed by third parties. The notices below
+are provided in accordance with the MIT License, which requires that the
+copyright notice and permission notice be retained in all copies or
+substantial portions of the covered software.
+
+================================================================================
+1. Microsoft MatterGen — MIT License, Copyright (c) Microsoft Corporation
+   https://github.com/microsoft/mattergen
+   Pinned commit used by this work:
+   5bb2b397a36de85a8dc9583b7d1d6353989de72c
+
+   The following files are adapted from MatterGen sources; the original
+   per-file copyright headers were not preserved upstream and are restored
+   here:
+
+     models/mattergen/dataset.py  <- mattergen/common/data/dataset.py
+     models/mattergen/loss.py     <- mattergen/common/loss.py
+
+   models/mattergen/sample.py does NOT copy MatterGen code: structure
+   construction is imported directly from mattergen.generator, and the
+   sampling loop is a thin MatterGen-independent wrapper that additionally
+   returns the raw ChemGraph objects required by the DPO trainer.
+
+================================================================================
+2. MatInvent — MIT License, Copyright (c) 2025 Junwu Chen, LIAC, EPFL
+   https://arxiv.org/abs/2511.03112
+
+   The pipeline scaffolding, structure filters, memory, reward handling and
+   model-suite loading in this repository are adapted from MatInvent. The full
+   license text is reproduced in LICENSE.
+
+================================================================================
+3. Runtime dependencies (installed separately, NOT distributed in this
+   repository — each is governed by its own license):
+
+     mattergen        MIT      Microsoft Corporation
+     alignn           MIT      NIST / https://github.com/usnistgov/alignn
+     mattersim        MIT      Microsoft Research
+     pymatgen         MIT      Materials Project
+     SMACT            MIT      https://github.com/WMD-group/SMACT
+     torch / PyG      BSD-3    Meta Platforms / PyG contributors
+     dgl              Apache-2 DGL team
+
+   Pretrained weights referenced by the configs are not part of this
+   repository and are subject to their own upstream terms:
+
+     MatterSim-v1.0.0-5M.pth            -> MatterSim model terms
+     mp_e_form_alignn (ALIGNN)          -> ALIGNN model terms
+     mattergen_base checkpoint          -> MatterGen model terms on HuggingFace
+
+   The DiffCSP-derived model code present in the parent research project
+   (models/diffcsp/) is intentionally not part of OPAL.
