@@ -75,7 +75,7 @@ The availability of model checkpoints and supporting datasets will be documented
 
 ## Installation and Usage
 
-Detailed installation instructions, dependency versions, pretrained model requirements, and examples will be provided with the code release.
+See [docs/USAGE.md](docs/USAGE.md) for environment setup, dependency versions, required checkpoints and data, launch scripts, code layout and the hyper-parameter reference.
 
 ## Citation
 
@@ -83,4 +83,4 @@ Paper and citation information will be provided when available.
 
 ## License
 
-License information will be provided with the source code release. Third-party components remain subject to their respective licenses.
+Released under the MIT license — see [LICENSE](LICENSE). Third-party attribution (MatterGen, MatInvent and the runtime dependencies) is collected in [NOTICE](NOTICE).
